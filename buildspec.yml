@@ -1,0 +1,17 @@
+version: 0.2
+
+phases:
+  build:
+    commands:
+      - echo "Starting AWS CodeBuild"
+      - echo "Validating HTML application"
+      - test -f index.html
+      - test -f appspec.yml
+      - test -f scripts/install.sh
+      - echo "Build completed successfully"
+
+artifacts:
+  files:
+    - index.html
+    - appspec.yml
+    - scripts/**/*
